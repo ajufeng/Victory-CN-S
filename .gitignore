@@ -1,0 +1,11 @@
+# 构建产物（安装包发布到 GitHub Release，不进仓库）
+out/
+*.log
+
+# 临时补丁脚本
+src/_patch.ps1
+
+# 系统杂项
+Thumbs.db
+desktop.ini
+.DS_Store
