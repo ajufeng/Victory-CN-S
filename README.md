@@ -1,6 +1,4 @@
-# Victory-CN-S
-
-GTA6 启动器 **Victory-CN** 的源码仓库（中文界面 / 完全离线 / 免编译版）。
+﻿# Victory-CN-S
 
 安装包不放在仓库里，统一发布在 [Releases](https://github.com/ajufeng/Victory-CN-S/releases)；
 下载 `Victory-CN-Setup-x.y.z.exe` 双击安装，装完点桌面快捷方式即可进游戏。
