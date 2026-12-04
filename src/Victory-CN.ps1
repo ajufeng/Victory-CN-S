@@ -337,13 +337,16 @@ $xaml = @'
     <Grid Grid.Row="0" Margin="0,0,0,12">
       <StackPanel Orientation="Horizontal">
         <Grid Width="42" Height="42">
-          <Border CornerRadius="10" Background="{StaticResource Ambar}"/>
-          <Viewbox Width="42" Height="42" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <Canvas Width="42" Height="42">
-              <Polyline Points="11,11.5 21,29 31,11.5" Stroke="#F2FFF8" StrokeThickness="3.6"
-                        StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
-            </Canvas>
-          </Viewbox>
+          <Grid x:Name="LogoDesenho">
+            <Border CornerRadius="10" Background="{StaticResource Ambar}"/>
+            <Viewbox Width="42" Height="42" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <Canvas Width="42" Height="42">
+                <Polyline Points="11,11.5 21,29 31,11.5" Stroke="#F2FFF8" StrokeThickness="3.6"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+              </Canvas>
+            </Viewbox>
+          </Grid>
+          <Image x:Name="ImgLogo" Visibility="Collapsed" Stretch="Uniform"/>
         </Grid>
         <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
           <TextBlock Text="Victory-CN" FontSize="20" FontWeight="SemiBold"/>
@@ -513,10 +516,14 @@ $ui = @{}
 foreach ($n in 'VerTxt', 'PcGpu', 'PcCpu', 'PcRam', 'PcWin', 'ScDx', 'ScDxSub', 'ScDlss', 'ScKernel', 'ScKernelSub', 'ScShaders', 'ScShadersSub', 'ScPipes', 'ScPipesSub', 'ScNv', 'BtnSc', 'TxtGame', 'GameInfo',
                'Resumo', 'BtnWarm', 'BtnPlay', 'AbaInst', 'AbaJogo', 'PainelInst', 'PainelJogo',
                'Opcoes', 'OpNota', 'BtnPadrao', 'BtnSalvar', 'Etapas', 'Bar', 'Status', 'Log', 'LogScroll', 'LogBox',
-               'BtnOpen', 'BtnGame', 'BtnDirGame', 'BtnDirLog', 'BtnDirSd') {
+               'BtnOpen', 'BtnGame', 'BtnDirGame', 'BtnDirLog', 'BtnDirSd', 'ImgLogo', 'LogoDesenho') {
     $ui[$n] = $win.FindName($n)
 }
 $script:ui = $ui
+# 品牌区图标：与程序图标保持一致
+try { if ($win.Icon -and $ui.ImgLogo) { $ui.ImgLogo.Source = $win.Icon; $ui.ImgLogo.Visibility = 'Visible'; $ui.LogoDesenho.Visibility = 'Collapsed' } } catch {}
+try { Set-Content -LiteralPath 'D:\GTA6\截图\logo-debug.txt' -Value ($script:logoDbg -join "
+") -Encoding UTF8 } catch {}
 
 $ui.VerTxt.Text = '免编译版 v' + $script:AppVer
 $win.Title = 'Victory-CN ' + $script:AppVer
