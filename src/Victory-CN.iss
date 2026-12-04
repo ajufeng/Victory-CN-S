@@ -1,4 +1,4 @@
-﻿#define AppVer "1.0.3"
+﻿#define AppVer "1.0.4"
 #define AppName "Victory-CN"
 #define SrcRoot ".."
 
