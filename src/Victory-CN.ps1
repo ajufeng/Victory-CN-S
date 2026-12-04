@@ -6,7 +6,7 @@ Add-Type -AssemblyName PresentationCore
 Add-Type -AssemblyName WindowsBase
 
 $script:AppVer   = '1.0.3'
-$script:KernelVer = 'v2026.12.02.02'   # 随包 darner 内核的上游标签
+$script:KernelVer = 'v2026.12.03.01'   # 随包 darner 内核的上游标签
 $script:Root     = Split-Path $PSScriptRoot -Parent
 $script:CfgDir   = Join-Path $env:LOCALAPPDATA 'Victory-CN'
 $script:CfgFile  = Join-Path $script:CfgDir 'launcher.json'
